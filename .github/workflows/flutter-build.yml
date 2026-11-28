@@ -1737,7 +1737,7 @@ jobs:
   build-rustdesk-android-universal:
     needs: [build-rustdesk-android]
     name: build rustdesk android universal apk
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     env:
       reltype: release
@@ -1918,7 +1918,11 @@ jobs:
           tag_name: ${{ env.TAG_NAME }}
           files: |
             signed-apk/rustdesk-${{ env.VERSION }}-universal${{ env.suffix }}.apk
-
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustdesk-${{ env.VERSION }}-universal-apk
+          path: signed-apk/*.apk
   build-rustdesk-linux:
     if: false
     needs: [generate-bridge]
