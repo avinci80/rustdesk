@@ -2,6 +2,10 @@ name: Build the flutter version of the RustDesk
 
 on:
   workflow_dispatch:
+    inputs:
+      upload-artifact:
+        type: boolean
+        default: true  
   workflow_call:
     inputs:
       upload-artifact:
@@ -157,7 +161,7 @@ jobs:
 
   build-for-windows-flutter:
     name: ${{ matrix.job.target }}
-    needs: [generate-bridge]
+    needs: [build-RustDeskTempTopMostWindow,generate-bridge]
     runs-on: ${{ matrix.job.os }}
     strategy:
       fail-fast: false
